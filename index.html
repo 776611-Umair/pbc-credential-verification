@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBC Credential Verification Portal</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f4f7fb;
+}
+
+header{
+background:#003366;
+color:white;
+padding:25px;
+text-align:center;
+}
+
+header h1{
+font-size:34px;
+}
+
+.container{
+max-width:700px;
+margin:60px auto;
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,.15);
+text-align:center;
+}
+
+.logo{
+width:90px;
+height:90px;
+margin:auto;
+background:#003366;
+color:white;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:36px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:16px;
+font-size:18px;
+margin-top:20px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+button{
+margin-top:20px;
+padding:15px 40px;
+background:#0066cc;
+color:white;
+font-size:18px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#004d99;
+}
+
+.features{
+margin-top:35px;
+text-align:left;
+}
+
+.features li{
+margin:10px 0;
+}
+
+footer{
+margin-top:60px;
+background:#003366;
+color:white;
+padding:20px;
+text-align:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>PBC Credential Verification Portal</h1>
+
+<p>Punjab Business Consulting (Private) Limited</p>
+
+</header>
+
+<div class="container">
+
+<div class="logo">PBC</div>
+
+<h2>Certificate Verification</h2>
+
+<p>
+Enter your Certificate Number below to verify its authenticity.
+</p>
+
+<input
+type="text"
+id="certificate"
+placeholder="Example: SGS-OHS-2204196">
+
+<button onclick="verifyCertificate()">
+VERIFY CERTIFICATE
+</button>
+
+<div class="features">
+
+<h3>Why Verify?</h3>
+
+<ul>
+
+<li>✔ Instant Online Verification</li>
+
+<li>✔ QR Code Supported</li>
+
+<li>✔ Secure Certificate Database</li>
+
+<li>✔ Fast Search</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 Punjab Business Consulting (Private) Limited
+
+</footer>
+
+<script>
+
+function verifyCertificate(){
+
+let cert=document.getElementById("certificate").value.trim();
+
+if(cert==""){
+
+alert("Please enter Certificate Number");
+
+return;
+
+}
+
+window.location.href="verify.html?id="+encodeURIComponent(cert);
+
+}
+
+</script>
+
+</body>
+
+</html>
